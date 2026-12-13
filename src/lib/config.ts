@@ -16,6 +16,13 @@ export const API_SEGURA = API_URL.startsWith('https://');
 
 export const TIEMPO_ESPERA_MS = 20_000;
 
+/**
+ * El login espera más: suele ser la primera petición después de un rato sin uso, y el plan gratuito
+ * de Render tarda unos 23 s en despertar la API. Con 20 s el usuario vería "El servidor tardó
+ * demasiado" aunque la API esté bien.
+ */
+export const TIEMPO_ESPERA_LOGIN_MS = 60_000;
+
 /** Precisión GPS máxima aceptada (metros) para registrar evidencia (RNF-06). */
 export const PRECISION_GPS_MAXIMA_M = 50;
 

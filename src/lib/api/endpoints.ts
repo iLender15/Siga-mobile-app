@@ -1,3 +1,5 @@
+import { TIEMPO_ESPERA_LOGIN_MS } from '@/lib/config';
+
 import { api } from './cliente';
 import type {
   Campana,
@@ -30,6 +32,7 @@ export const authApi = {
       method: 'POST',
       body: { email, password },
       autenticada: false,
+      timeoutMs: TIEMPO_ESPERA_LOGIN_MS,
     }),
   logout: (refreshToken: string) =>
     api<void>('/api/auth/logout', { method: 'POST', body: { refreshToken } }),
