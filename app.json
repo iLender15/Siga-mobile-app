@@ -110,6 +110,14 @@
         }
       ],
       "expo-background-task",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "# WorkManager (expo-background-task) crea su base Room por reflexión: sin esto R8 elimina el constructor de WorkDatabase_Impl y la app se cierra al iniciar en release.\n-keep class * extends androidx.room.RoomDatabase { <init>(); }"
+          }
+        }
+      ],
       "expo-sharing",
       "expo-status-bar"
     ],

@@ -168,8 +168,12 @@ npm run verificar     # las tres cosas
 
 1. **Vincular el proyecto**: `npx eas-cli@latest init` (agrega `extra.eas.projectId` en `app.json`; lo
    necesitan también las notificaciones push).
-2. **Rutas de IA** (EAS Hosting): `npx expo export --platform web` y luego `npx eas-cli@latest deploy --prod`.
-   Cargar `ANTHROPIC_API_KEY` como secreto del entorno de hosting y apuntar `EXPO_PUBLIC_IA_URL` a la URL publicada.
+2. **Rutas de IA** (EAS Hosting): `npm run deploy:ia`, que equivale a `expo export --platform web --no-ssg` y
+   `eas deploy --environment production --prod`. `--no-ssg` exporta solo las rutas de API: la versión web
+   completa no compila, porque `expo-sqlite` en web necesita un `.wasm` que Metro no resuelve. Si el export
+   falla, `dist/` queda vacía y se publica un sitio sin rutas (todo responde 404).
+   `ANTHROPIC_API_KEY` va en el entorno `production` de EAS con visibilidad **sensitive** (EAS Hosting no admite
+   `secret`), y `EXPO_PUBLIC_IA_URL` apunta a la URL publicada en los entornos `preview` y `production`.
 3. **Builds**:
    - `npm run build:preview` genera un APK interno para pruebas de campo.
    - `npm run build:produccion` genera el AAB/IPA firmado por EAS.
