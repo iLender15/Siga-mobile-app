@@ -41,3 +41,9 @@ example
 # generated native folders
 /ios
 /android
+
+# secretos (ANTHROPIC_API_KEY de la ruta de IA, etc.)
+.env
+.env.*
+!.env.example
+coverage/
